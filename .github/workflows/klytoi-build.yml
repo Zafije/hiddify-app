@@ -11,16 +11,25 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: zulu
-          java-version: '17'
+          java-version: '21'
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
+      - name: Generate signing keystore
+        run: |
+          keytool -genkey -v -keystore android/app/klytoi.jks -keyalg RSA -keysize 2048 -validity 10000 -alias klytoi -storepass klytoi123 -keypass klytoi123 -dname "CN=Klytoi, OU=VPN, O=Klytoi, L=City, S=State, C=US"
+          cat << PROPS > android/key.properties
+          storePassword=klytoi123
+          keyPassword=klytoi123
+          keyAlias=klytoi
+          storeFile=klytoi.jks
+          PROPS
       - name: Prepare dependencies and core
         run: |
           flutter pub get
-          dart run build_runner build --delete-conflicting-outputs || true
-          dart run slang || true
+          dart run slang
+          dart run build_runner build --delete-conflicting-outputs
           make android-libs || true
       - name: Build Android APK
         run: flutter build apk --release --target-platform android-arm64
@@ -44,8 +53,8 @@ jobs:
         shell: bash
         run: |
           flutter pub get
-          dart run build_runner build --delete-conflicting-outputs || true
-          dart run slang || true
+          dart run slang
+          dart run build_runner build --delete-conflicting-outputs
           make windows-libs || true
       - name: Build Windows EXE
         run: flutter build windows --release
