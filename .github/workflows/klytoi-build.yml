@@ -34,6 +34,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install unzip and make
+        run: choco install unzip make -y
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
