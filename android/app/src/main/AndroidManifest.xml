@@ -31,7 +31,7 @@
         android:name=".Application"
         android:banner="@mipmap/ic_banner"
         android:icon="@mipmap/ic_launcher"
-        android:label="Hiddify"
+        android:label="Klytoi VPN"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:networkSecurityConfig="@xml/network_security_config"
@@ -124,9 +124,9 @@
 
         <!-- The home screen widget. It updates only when the app or the VPN service tells it to. -->
         <receiver
-            android:name=".widget.HiddifyWidgetProvider"
+            android:name=".widget.Klytoi VPNWidgetProvider"
             android:exported="false"
-            android:label="Hiddify">
+            android:label="Klytoi VPN">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

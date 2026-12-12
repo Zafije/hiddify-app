@@ -15,7 +15,7 @@ enum AppThemeMode {
   };
 
   ThemeMode get flutterThemeMode => switch (this) {
-    system => ThemeMode.system,
+    system => ThemeMode.dark,
     light => ThemeMode.light,
     dark => ThemeMode.dark,
     black => ThemeMode.dark,
