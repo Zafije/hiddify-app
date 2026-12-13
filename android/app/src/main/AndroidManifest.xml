@@ -124,7 +124,7 @@
 
         <!-- The home screen widget. It updates only when the app or the VPN service tells it to. -->
         <receiver
-            android:name=".widget.Klytoi SBPWidgetProvider"
+            android:name=".widget.HiddifyWidgetProvider"
             android:exported="false"
             android:label="Klytoi SBP">
             <intent-filter>
