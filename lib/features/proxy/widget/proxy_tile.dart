@@ -479,11 +479,7 @@ class _Logo extends StatelessWidget {
         for (var b = 0; b < 3; b++)
           ClipRect(
             clipper: _ColumnClip(_cuts[b], _cuts[b + 1]),
-            child: Assets.images.logo.svg(
-              width: size,
-              height: size,
-              colorFilter: ColorFilter.mode(colors[b], BlendMode.srcIn),
-            ),
+            child: ClipOval(child: Image.asset('assets/images/klytoi_logo.png', fit: BoxFit.cover, width: size, height: size)),
           ),
       ],
     ),

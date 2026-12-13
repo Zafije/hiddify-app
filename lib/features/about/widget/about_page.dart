@@ -99,7 +99,7 @@ class AboutPage extends HookConsumerWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Assets.images.logo.svg(width: 64, height: 64),
+                  ClipOval(child: Image.asset('assets/images/klytoi_logo.png', fit: BoxFit.cover, width: 64, height: 64)),
                   const Gap(16),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

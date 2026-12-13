@@ -231,7 +231,7 @@ class HomeTitle extends ConsumerWidget {
         // Both sides: the SVG is decoded after the first frame, and until then flutter_svg lays
         // out an empty box of the given size. With the height alone that box had no width,
         // so the title moved right when the logo arrived (#2789).
-        Assets.images.logo.svg(width: 24, height: 24),
+        ClipOval(child: Image.asset('assets/images/klytoi_logo.png', fit: BoxFit.cover, width: 24, height: 24)),
         const Gap(8),
         Text.rich(
           TextSpan(

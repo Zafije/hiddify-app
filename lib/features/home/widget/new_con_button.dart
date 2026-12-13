@@ -65,12 +65,7 @@ class CircleDesignWidget extends StatelessWidget {
                       return CustomPaint(
                         painter: CirclePainter(animationValue: animationValue, baseColor: value!),
                       );
-                      // return Assets.images.logo.svg(
-                      //   colorFilter: ColorFilter.mode(
-                      //     value!,
-                      //     BlendMode.srcIn,
-                      //   ),
-                      // );
+                      // return ClipOval(child: Image.asset('assets/images/klytoi_logo.png', fit: BoxFit.cover));
                     },
                   ),
                 ),

@@ -1703,7 +1703,7 @@ class _QrCode extends HookConsumerWidget {
                 borderRadius: BorderRadius.circular(logoSize * 0.3),
                 border: Border.all(color: Colors.white, width: 3),
               ),
-              child: Assets.images.logo.svg(colorFilter: ColorFilter.mode(colors.onPrimary, BlendMode.srcIn)),
+              child: ClipOval(child: Image.asset('assets/images/klytoi_logo.png', fit: BoxFit.cover)),
             ),
         ],
       ),
